@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Портфоліо Івана Ковтуна</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: стриманий, урочистий, як каталог приватної колекції нагород.
+   IDEA: галерея-каталог — кожен сертифікат як експонат у рамі під склом.
+   PICTURE: віяло справжніх сертифікатів, що повільно «дихає» над глибоким лазуритовим полем.
+   COLOUR and TYPE: лазурит #0f1d4a, порцеляна, шампань-лінії; Cormorant Garamond + Manrope.
+   LAYOUT: герой на всю ширину, липка панель вкладок, сітки експонатів, підпис автора у футері. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f5f5f2,#0b0d14);--panel:light-dark(#ffffff,#131726);--ink:light-dark(#12141c,#eceef4);
+--mute:light-dark(#5b6072,#9aa1b8);--line:light-dark(#dcdde3,#262b3d);
+--lapis:#0f1d4a;--lapis2:#18296a;--gold:light-dark(#9a7b45,#d2b47c);--champ:#d9c193}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.serif{font-family:"Cormorant Garamond",Georgia,serif}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+
+/* hero */
+.hero{position:relative;background:radial-gradient(120% 90% at 80% 10%,#22348a 0%,var(--lapis) 55%,#090f2a 100%);color:#f2f0ea;overflow:hidden;isolation:isolate}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.55}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,64px);align-items:center;min-height:min(78vh,700px)}
+.crest{display:flex;align-items:center;gap:12px;color:var(--champ);font-size:14px;letter-spacing:.02em}
+.crest svg{flex:none}
+h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:clamp(40px,6vw,72px);line-height:1.02;margin:18px 0 14px;text-wrap:balance}
+h1 em{font-style:italic;font-weight:500;color:var(--champ)}
+.lead{font-size:17px;max-width:34em;color:#c9cde0;margin:0 0 26px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #ffffff2a;border-bottom:1px solid #ffffff2a}
+.stats div{padding:16px 10px 14px 0}
+.stats b{display:block;font-family:"Cormorant Garamond",serif;font-size:clamp(32px,4vw,46px);line-height:1;color:#fff;font-weight:600}
+.stats span{font-size:13px;color:#aab0c9}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;border:1px solid var(--champ);color:#0f1d4a;background:var(--champ);font-weight:600;text-decoration:none;font-size:15px;cursor:pointer;transition:transform .3s,box-shadow .3s}
+.btn.ghost{background:transparent;color:var(--champ)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px -10px #d9c19380}
+.btn:focus-visible,.tab:focus-visible,.card:focus-visible{outline:2px solid var(--champ);outline-offset:3px}
+
+.fan{position:relative;aspect-ratio:1.2/1;perspective:1400px}
+.fan figure{position:absolute;left:8%;top:14%;width:84%;margin:0;aspect-ratio:930/630;border-radius:6px;overflow:hidden;background:#fff;
+ box-shadow:0 40px 80px -30px #000c,0 0 0 1px #ffffff30;transform-origin:50% 120%;transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.fan figure img{width:100%;height:100%;object-fit:cover;display:block}
+.fan figure::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,#ffffff70 45%,transparent 60%);transform:translateX(-120%);animation:sheen 6s ease-in-out infinite}
+.fan .f1{transform:rotate(-11deg) translate(-6%,4%)}.fan .f2{transform:rotate(-3deg) translate(0,-2%)}.fan .f3{transform:rotate(7deg) translate(7%,2%)}
+.fan:hover .f1{transform:rotate(-17deg) translate(-14%,6%)}.fan:hover .f3{transform:rotate(13deg) translate(15%,4%)}
+.fan .f2::after{animation-delay:2s}.fan .f3::after{animation-delay:4s}
+.fanwrap{animation:float 7s ease-in-out infinite}
+.seal{position:absolute;right:2%;bottom:4%;width:clamp(86px,11vw,120px);aspect-ratio:1;animation:spin 40s linear infinite}
+@keyframes float{50%{transform:translateY(-14px)}}
+@keyframes sheen{0%,60%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* tabs */
+.tabs{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.tabs .wrap{display:flex;gap:4px;overflow-x:auto;padding:0 max(5vw,16px);position:relative;scrollbar-width:none}
+.tab{flex:none;appearance:none;border:0;background:none;color:var(--mute);font:600 15px Manrope,sans-serif;min-height:60px;padding:0 18px;cursor:pointer;transition:color .3s;display:flex;align-items:center;gap:8px}
+.tab small{font-size:12px;padding:2px 8px;border-radius:99px;border:1px solid var(--line);color:var(--mute)}
+.tab[aria-selected=true]{color:var(--ink)}
+.tab[aria-selected=true] small{border-color:var(--gold);color:var(--gold)}
+.ink{position:absolute;bottom:-1px;height:2px;background:var(--gold);transition:left .45s cubic-bezier(.2,.8,.2,1),width .45s cubic-bezier(.2,.8,.2,1)}
+
+.panel{display:none}.panel.on{display:block;animation:fade .6s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 32px;margin-bottom:clamp(22px,3vw,40px)}
+h2{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:clamp(32px,4vw,48px);line-height:1.05;margin:0;text-wrap:balance}
+.head p{margin:0;color:var(--mute);max-width:36em}
+
+.grid{display:grid;gap:clamp(16px,2vw,26px);grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.cert{appearance:none;border:0;padding:0;text-align:left;font:inherit;color:inherit;background:var(--panel);border-radius:10px;cursor:zoom-in;
+ box-shadow:0 0 0 1px var(--line),0 18px 40px -28px #0f1d4a55;transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s;overflow:hidden;transform-style:preserve-3d}
+.cert:hover{box-shadow:0 0 0 1px var(--gold),0 30px 60px -28px #0f1d4a88}
+.cert .ph{position:relative;aspect-ratio:930/630;background:#fff;overflow:hidden;border-bottom:1px solid var(--line)}
+.cert .ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.cert:hover .ph img{transform:scale(1.04)}
+.cert .ph::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),#ffffff55,transparent 45%);opacity:0;transition:opacity .4s}
+.cert:hover .ph::after{opacity:1}
+.cert .tx{padding:16px 18px 18px}
+.cert h3{margin:0 0 6px;font-size:17px;line-height:1.3}
+.meta{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--mute)}
+.meta .d{color:var(--gold);white-space:nowrap}
+
+.list{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr))}
+.card{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:22px;min-height:168px;padding:22px;border-radius:10px;background:var(--panel);
+ box-shadow:0 0 0 1px var(--line);text-decoration:none;overflow:hidden;transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s}
+.card::before{content:"";position:absolute;inset:auto -40% -60% auto;width:220px;aspect-ratio:1;border-radius:50%;background:radial-gradient(var(--gold),transparent 70%);opacity:0;transition:opacity .5s,transform .8s;transform:scale(.6)}
+.card:hover{transform:translateY(-4px);box-shadow:0 0 0 1px var(--gold),0 24px 50px -30px #0f1d4a90}
+.card:hover::before{opacity:.18;transform:scale(1)}
+.card .k{font-size:13px;color:var(--mute);display:flex;align-items:center;gap:8px}
+.card .k svg{color:var(--gold);flex:none}
+.card h3{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:30px;line-height:1.05;margin:8px 0 0;overflow-wrap:anywhere}
+.card .go{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:600;color:var(--gold);border-top:1px solid var(--line);padding-top:14px}
+.card .go i{font-style:normal;transition:transform .4s}.card:hover .go i{transform:translateX(6px)}
+.note{margin-top:26px;font-size:13px;color:var(--mute)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i,0)*60ms)}
+.rv.in{opacity:1;transform:none}
+
+/* author */
+.author{background:var(--lapis);color:#eceaf2}
+.author .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.author .mono{width:clamp(110px,14vw,160px);aspect-ratio:1;border-radius:50%;border:1px solid var(--champ);display:grid;place-items:center;font-family:"Cormorant Garamond",serif;font-size:clamp(44px,6vw,64px);color:var(--champ);position:relative}
+.author .mono::after{content:"";position:absolute;inset:8px;border-radius:50%;border:1px dashed #d9c19366;animation:spin 30s linear infinite}
+.author h2{color:#fff}
+.author p{margin:10px 0 0;color:#c7cbe0;max-width:46em}
+.author p b{color:var(--champ);font-weight:600}
+footer{padding:26px max(5vw,16px);background:#080d22;color:#8f96b3;font-size:13px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:50;display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:#070a18ee;backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .4s;color:#eee}
+.lb.on{opacity:1;pointer-events:auto}
+.lb header,.lb .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px max(4vw,14px)}
+.lb .stage{display:grid;place-items:center;padding:0 max(4vw,14px);overflow:hidden}
+.lb img{max-width:100%;max-height:100%;border-radius:6px;box-shadow:0 40px 100px -30px #000;transform:scale(.92);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.lb.on img{transform:none}
+.ic{appearance:none;width:46px;height:46px;border-radius:50%;border:1px solid #ffffff40;background:transparent;color:#fff;font-size:20px;cursor:pointer;transition:background .3s}
+.ic:hover{background:#ffffff1a}
+.lb .t{font-family:"Cormorant Garamond",serif;font-size:24px}
+.lb .id{font-size:12px;color:#9aa1b8;overflow-wrap:anywhere}
+
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr);min-height:0;padding-block:12px}.fan{max-width:560px;width:100%;margin:0 auto}}
+@media(max-width:600px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.author .wrap{grid-template-columns:minmax(0,1fr)}.tab{padding:0 12px}.card h3{font-size:26px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<section class="hero band" id="top">
+  <canvas id="net" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div>
+      <div class="crest rv">
+        <svg width="30" height="34" viewBox="0 0 30 34" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M15 1 28 6v10c0 8-6 14-13 17C8 30 2 24 2 16V6z"/><path d="m9 17 4 4 8-9"/></svg>
+        ХНУВС · Кібербезпека та захист інформації
+      </div>
+      <h1 class="rv" style="--i:1">Портфоліо досягнень <em><span style="white-space:nowrap">5-го</span> семестру</em></h1>
+      <p class="lead rv" style="--i:2">Курси Cisco Networking Academy, віртуальні машини та челенджі Hack The Box, модулі HTB Academy. Кожен сертифікат можна відкрити й переглянути повністю.</p>
+      <div class="stats rv" style="--i:3">
+        <div><b data-n="15">0</b><span>сертифікатів</span></div>
+        <div><b data-n="10">0</b><span>машин HTB</span></div>
+        <div><b data-n="13">0</b><span>челенджів</span></div>
+        <div><b data-n="6">0</b><span>модулів Academy</span></div>
+      </div>
+      <div class="cta rv" style="--i:4">
+        <a class="btn" href="#certs">Сертифікати <span aria-hidden="true">→</span></a>
+        <a class="btn ghost" href="#author">Про автора</a>
+      </div>
+    </div>
+    <div class="fanwrap rv" style="--i:2">
+      <div class="fan" aria-hidden="true">
+        <figure class="f1"><img src="certs/Network_Defense.jpg" alt=""></figure>
+        <figure class="f2"><img src="certs/Introduction_to_Cybersecurity.jpg" alt=""></figure>
+        <figure class="f3"><img src="certs/Ethical_Hacker.jpg" alt=""></figure>
+        <svg class="seal" viewBox="0 0 120 120">
+          <defs><path id="c" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs>
+          <circle cx="60" cy="60" r="58" fill="#0f1d4a" stroke="#d9c193"/>
+          <circle cx="60" cy="60" r="34" fill="none" stroke="#d9c19388"/>
+          <text fill="#d9c193" font-size="10.5" font-family="Manrope" letter-spacing="2.2"><textPath href="#c">CYBERSECURITY · ХНУВС · 2026 · CYBERSECURITY · </textPath></text>
+          <path d="M60 42 74 47v9c0 8-6 13-14 16-8-3-14-8-14-16v-9z" fill="none" stroke="#d9c193" stroke-width="1.6"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<nav class="tabs" aria-label="Розділи">
+  <div class="wrap" role="tablist" id="tablist">
+    <button class="tab" role="tab" id="t-certs" data-p="certs">Сертифікати <small>15</small></button>
+    <button class="tab" role="tab" id="t-machines" data-p="machines">Віртуальні машини <small>10</small></button>
+    <button class="tab" role="tab" id="t-challenges" data-p="challenges">Челенджі <small>13</small></button>
+    <button class="tab" role="tab" id="t-academy" data-p="academy">HTB Academy <small>6</small></button>
+    <span class="ink" id="ink"></span>
+  </div>
+</nav>
+
+<main>
+  <section class="panel band" id="p-certs" role="tabpanel" aria-labelledby="t-certs"><div class="wrap">
+    <div class="head"><h2>Сертифікати Cisco Networking Academy</h2><p>Пройдені курси за 5-й семестр. Натисніть на сертифікат, щоб відкрити його на весь екран.</p></div>
+    <div class="grid" id="g-certs"></div>
+  </div></section>
+
+  <section class="panel band" id="p-machines" role="tabpanel" aria-labelledby="t-machines"><div class="wrap">
+    <div class="head"><h2>Віртуальні машини Hack The Box</h2><p>Захоплені машини на платформі HTB Labs. Кожна картка веде на офіційну сторінку досягнення.</p></div>
+    <div class="list" id="g-machines"></div>
+  </div></section>
+
+  <section class="panel band" id="p-challenges" role="tabpanel" aria-labelledby="t-challenges"><div class="wrap">
+    <div class="head"><h2>Челенджі Hack The Box</h2><p>Розв'язані завдання з різних категорій: від реверсу й pwn до вебу та криптографії.</p></div>
+    <div class="list" id="g-challenges"></div>
+  </div></section>
+
+  <section class="panel band" id="p-academy" role="tabpanel" aria-labelledby="t-academy"><div class="wrap">
+    <div class="head"><h2>Модулі HTB Academy</h2><p>Завершені навчальні модулі академії Hack The Box з основ операційних систем і мереж.</p></div>
+    <div class="list" id="g-academy"></div>
+  </div></section>
+</main>
+
+<section class="author band" id="author">
+  <div class="wrap">
+    <div class="mono rv" aria-hidden="true">ІК</div>
+    <div class="rv" style="--i:1">
+      <h2>Ковтун Іван Андрійович</h2>
+      <p>Сайт виконав курсант <b>Харківського національного університету внутрішніх справ</b>, групи <b>ННІ-4-24-301Кб</b>, капрал поліції <b>Ковтун Іван Андрійович</b>.</p>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>© 2026 Ковтун Іван Андрійович · ННІ-4-24-301Кб · ХНУВС</span><a href="#top">Нагору ↑</a></div></footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Перегляд сертифіката">
+  <header><div><div class="t" id="lbT"></div><div class="id" id="lbId"></div></div><button class="ic" id="lbX" aria-label="Закрити">✕</button></header>
+  <div class="stage"><img id="lbI" alt=""></div>
+  <div class="bar"><button class="ic" id="lbP" aria-label="Попередній">←</button><span id="lbN" style="font-size:14px;color:#9aa1b8"></span><button class="ic" id="lbNx" aria-label="Наступний">→</button></div>
+</div>
+
+<script>
+{
+const CERTS=[
+ ["Introduction_to_Cybersecurity","Introduction to Cybersecurity","18 лист. 2026","1522fed5-1d97-4274-bd3d-57a01cf55fcd"],
+ ["Ethical_Hacker","Ethical Hacker","18 лист. 2026","c7ebcc71-a393-4665-ba24-a43d2cadb0c1"],
+ ["Network_Defense","Network Defense","18 лист. 2026","a5cce348-3688-4bf6-af34-542e308ba733"],
+ ["Endpoint_Security","Endpoint Security","18 лист. 2026","a94fd7e8-2b35-4380-87e3-b45644cc1a11"],
+ ["Cyber_Threat_Management","Cyber Threat Management","18 лист. 2026","fe541e69-965f-4d5a-96b9-435e21f7115c"],
+ ["Network_Support_and_Security","Network Support and Security","18 лист. 2026","27c54845-1758-40f3-ba39-f3b0c3e16e5b"],
+ ["Networking_Basics","Networking Basics","18 лист. 2026","c878c9e5-9fc9-40b4-9a2a-c3c5f75125d5"],
+ ["Networking_Devices_and_Initial_Configuration","Networking Devices and Initial Configuration","18 лист. 2026","8662348c-022c-4670-b5d7-5c50479064aa"],
+ ["Network_Addressing_and_Basic_Troubleshooting","Network Addressing and Basic Troubleshooting","18 лист. 2026","b063a6b2-32fd-4fa6-abd4-df9fbac584aa"],
+ ["Operating_Systems_Basics","Operating Systems Basics","18 лист. 2026","10b6d5ad-dae2-48e2-bc8e-a6819228cd39"],
+ ["Computer_Hardware_Basics","Computer Hardware Basics","18 лист. 2026","e47a3531-3142-4d8b-afc0-0ab6a01b1d36"],
+ ["Introduction_to_IoT","Introduction to IoT","18 лист. 2026","3fae3c69-e17f-440f-9031-fb7bdfd7ae22"],
+ ["Exploring_IoT_with_Cisco_Packet_Tracer","Exploring IoT with Cisco Packet Tracer","18 лист. 2026","dd99a983-9b50-4ea7-bc62-b5b9ca704f39"],
+ ["Exploring_Networking_with_Cisco_Packet_Tracer","Exploring Networking with Cisco Packet Tracer","18 лист. 2026","2a359bf4-6c96-4d6c-a226-b9623d6098f0"],
+ ["Getting_Started_with_Cisco_Packet_Tracer","Getting Started with Cisco Packet Tracer","07 жовт. 2026","c9333f26-d4b5-4dd3-b2fd-e7a77a8d1cbc"]];
+const M="https://labs.hackthebox.com/achievement/machine/2243758/",C="https://labs.hackthebox.com/achievement/challenge/2243758/",A="https://academy.hackthebox.com/achievement/2944197/";
+const MACH=[["DutyBound",999],["Stream",990],["Touch",987],["Layover",984],["Management",981],["Cohort",933],["Bedside",927],["Paperwork",921],["Enigma",915],["Connected",906]];
+const CHAL=[["Lucky Dice",1180],["CubeMadness1",302],["Last Call",1851],["Forklifts R Us",1293],["SokobanHTB",1036],["Not Posixtive",952],["Broken Shell",883],["r0bob1rd",837],["Secure Server",769],["Execute",640],["NoRadar",452],["CubeMadness2",305],["Restaurant",200]];
+const ACAD=[["Setting Up",87],["Linux Fundamentals",18],["Windows Fundamentals",49],["MacOS Fundamentals",157],["Introduction to Networking",34],["Intro to Network Traffic Analysis",81]];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ICON={
+ m:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>',
+ c:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3v18M6 4h11l-2 4 2 4H6"/></svg>',
+ a:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg>'};
+
+document.getElementById('g-certs').innerHTML=CERTS.map((c,i)=>`<button class="cert rv" style="--i:${i%6}" data-i="${i}" aria-label="Відкрити сертифікат ${esc(c[1])}">
+ <div class="ph"><img src="certs/${esc(c[0])}.jpg" alt="Сертифікат ${esc(c[1])}" loading="lazy"></div>
+ <div class="tx"><h3>${esc(c[1])}</h3><div class="meta"><span>Cisco Networking Academy</span><span class="d">${esc(c[2])}</span></div></div></button>`).join('');
+const cards=(arr,base,kind,label)=>arr.map(([n,id],i)=>`<a class="card rv" style="--i:${i%6}" href="${base}${id}" target="_blank" rel="noopener">
+ <div><div class="k">${ICON[kind]}${label}</div><h3>${esc(n)}</h3></div><div class="go"><span>Переглянути досягнення</span><i aria-hidden="true">→</i></div></a>`).join('');
+document.getElementById('g-machines').innerHTML=cards(MACH,M,'m','Machine · Hack The Box');
+document.getElementById('g-challenges').innerHTML=cards(CHAL,C,'c','Challenge · Hack The Box');
+document.getElementById('g-academy').innerHTML=cards(ACAD,A,'a','Module · HTB Academy');
+
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+const watch=()=>document.querySelectorAll('.rv:not(.in)').forEach(el=>io.observe(el));watch();
+
+/* tabs */
+const tabs=[...document.querySelectorAll('.tab')],ink=document.getElementById('ink'),names=tabs.map(t=>t.dataset.p);
+function moveInk(){const t=tabs.find(x=>x.getAttribute('aria-selected')==='true');if(t){ink.style.left=t.offsetLeft+'px';ink.style.width=t.offsetWidth+'px'}}
+function show(p,scroll){if(!names.includes(p))p='certs';
+ tabs.forEach(t=>{const on=t.dataset.p===p;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1});
+ document.querySelectorAll('.panel').forEach(s=>s.classList.toggle('on',s.id==='p-'+p));
+ moveInk();watch();
+ if(scroll)document.querySelector('.tabs').scrollIntoView({behavior:'smooth'})}
+tabs.forEach((t,i)=>{t.onclick=()=>{if(location.hash!=='#'+t.dataset.p)history.replaceState(null,'','#'+t.dataset.p);show(t.dataset.p,true)};
+ t.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=tabs[(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length];n.focus();n.click()}}});
+const fromHash=s=>{const h=location.hash.slice(1);if(names.includes(h))show(h,s);else if(!document.querySelector('.panel.on'))show('certs',false)};
+addEventListener('hashchange',()=>fromHash(true));fromHash(false);
+const ro=new ResizeObserver(moveInk);ro.observe(document.getElementById('tablist'));
+document.fonts&&document.fonts.ready.then(moveInk);
+
+/* counters */
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);const n=+e.target.dataset.n,t0=performance.now();
+ const step=t=>{const k=Math.min(1,(t-t0)/1400);e.target.textContent=Math.round(n*(1-(1-k)**3));if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}));
+document.querySelectorAll('[data-n]').forEach(b=>cio.observe(b));
+
+/* tilt on certificates */
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.getElementById('g-certs').addEventListener('pointermove',e=>{const c=e.target.closest('.cert');if(!c||reduce)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+ c.style.transform=`perspective(900px) rotateY(${(x-.5)*8}deg) rotateX(${(.5-y)*8}deg) translateY(-4px)`;c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%')});
+document.getElementById('g-certs').addEventListener('pointerout',e=>{const c=e.target.closest('.cert');if(c&&!c.contains(e.relatedTarget))c.style.transform=''});
+
+/* lightbox */
+const lb=document.getElementById('lb'),lbI=document.getElementById('lbI');let cur=0,last=null;
+function openLb(i){cur=(i+CERTS.length)%CERTS.length;const c=CERTS[cur];lbI.src='certs/'+c[0]+'.jpg';lbI.alt='Сертифікат '+c[1];
+ document.getElementById('lbT').textContent=c[1];document.getElementById('lbId').textContent='Cert ID: '+c[3]+' · '+c[2];
+ document.getElementById('lbN').textContent=(cur+1)+' / '+CERTS.length;
+ if(!lb.classList.contains('on')){last=document.activeElement;lb.classList.add('on');document.body.style.overflow='hidden';document.getElementById('lbX').focus()}}
+function closeLb(){lb.classList.remove('on');document.body.style.overflow='';last&&last.focus()}
+document.getElementById('g-certs').addEventListener('click',e=>{const c=e.target.closest('.cert');if(c)openLb(+c.dataset.i)});
+document.getElementById('lbX').onclick=closeLb;
+document.getElementById('lbP').onclick=()=>openLb(cur-1);document.getElementById('lbNx').onclick=()=>openLb(cur+1);
+lb.addEventListener('click',e=>{if(e.target.classList.contains('stage'))closeLb()});
+addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')closeLb();if(e.key==='ArrowLeft')openLb(cur-1);if(e.key==='ArrowRight')openLb(cur+1)});
+
+/* network canvas in hero */
+const cv=document.getElementById('net'),cx=cv.getContext('2d');let W=0,H=0,pts=[];
+function size(){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);
+ const n=Math.round(Math.min(70,W*H/16000));pts=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25}))}
+function frame(){cx.clearRect(0,0,W,H);
+ for(const p of pts){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1}
+ for(let i=0;i<pts.length;i++){const a=pts[i];cx.fillStyle='#d9c193';cx.beginPath();cx.arc(a.x,a.y,1.3,0,7);cx.fill();
+  for(let j=i+1;j<pts.length;j++){const b=pts[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<140){cx.strokeStyle=`rgba(217,193,147,${(1-d/140)*.35})`;cx.lineWidth=.6;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke()}}}
+ if(!reduce)requestAnimationFrame(frame)}
+const hro=new ResizeObserver(size);hro.observe(cv);size();frame();
+}
+</script>
+</body>
+</html>
